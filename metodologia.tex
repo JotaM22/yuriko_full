@@ -48,30 +48,15 @@ La distinción entre dato faltante y cero observado se preservó durante la codi
 
 La técnica principal corresponde al análisis documental de registros de tránsito, complementado con procedimientos de homologación y procesamiento cuantitativo. Su aplicación distingue la extracción de valores publicados de la construcción de indicadores derivados, cuya obtención incorpora reglas de agregación, parámetros y operaciones reproducibles. De acuerdo con la distinción entre recolección y procesamiento de Bernal Torres (2016), se establecieron cinco instrumentos: la ficha de extracción constituye el formato principal de registro, mientras que las matrices de homologación, factores, control y procesamiento organizan las transformaciones necesarias para responder a los objetivos.
 
+Los formatos de elaboración propia se diseñaron tomando como referencia los formatos de clasificación vehicular del Ministerio de Economía y Finanzas (MEF, 2015, anexo 3), así como los criterios de identificación, cobertura y control de registros de la FHWA (2022). Las figuras reproducen los instrumentos completos en su formato documental.
+
 \subseccionInforme{Ficha de extracción documental}
 
 La ficha I-01 se diseñó para registrar la información disponible sin imponer una resolución que la fuente no posee. Para 2024 se organizó una estructura de registros diarios por categoría, conservando el día, mes, horario declarado, clasificación original, código común, conteo y localización documental; en 2025 se incorporaron los campos de fecha, hora inicial y final, categoría, valor impreso, conteo empleado y estado de la casilla, de modo que la información horaria permaneciera disponible antes de calcular las sumas diarias.
 
 Los identificadores se construyeron separadamente para cada fuente, conservando los campos de estación, progresiva, coordenadas y sentido cuando pudieron identificarse. Una coordenada o fecha ausente no se sustituyó por la correspondiente a otro documento, pues ello habría modificado el significado espacial o temporal del dato. De esta manera, la ficha permite recuperar el valor empleado junto con las condiciones que determinan su elegibilidad; la figura \ref{fig:ficha01} presenta su estructura, vinculada principalmente a los objetivos específicos 1 y 2.
 
-\begin{fichaInforme}{Ficha de extracción documental de aforos}{I-01}\label{fig:ficha01}
-Conserve el valor original y su localizador. Registre una fila por categoría e intervalo disponible; identifique los agregados diarios como tales.
-
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\textbf{Campo o grupo de campos} & \textbf{Registro} \\ \hline
-Identificación & ID: \hrulefill Año: \hrulefill \\ \hline
-Fuente & Documento: \hrulefill Página, figura o anexo: \hrulefill \\ \hline
-Localización & Estación: \hrulefill Progresiva/coordenadas: \hrulefill \\ \hline
-Cobertura & Fecha o día: \hrulefill Hora inicial/final: \hrulefill Sentido: \hrulefill \\ \hline
-Clasificación & Categoría original: \hrulefill Código común: \hrulefill \\ \hline
-Conteo & Valor impreso: \hrulefill Conteo utilizado: \hrulefill \\ \hline
-Trazabilidad & Estado de casilla o agregado: \hrulefill Celda de origen: \hrulefill \\ \hline
-Observaciones & \rule{0pt}{1.1cm}\hrulefill \\ \hline
-\end{tabularx}
-
-\textit{Nota.} La ficha se implementa en las hojas de extracción de 2024 y 2025, adaptadas a la resolución de cada fuente.
-\end{fichaInforme}
+\capturaInstrumento{Ficha de extracción documental de aforos}{fig:ficha01}{figuras/instrumentos/I-01.png}
 
 
 \subseccionInforme{Matriz de homologación}
@@ -82,24 +67,7 @@ Para el componente temporal se adoptó una ventana nominal entre las 05:00 y las
 
 Las agrupaciones requieren especial atención en buses y semirremolques, puesto que una clase de tres ejes puede diferir de otra que comprenda tres o más. Para esos casos se registró una equivalencia nominal y la configuración representativa utilizada en el cálculo de referencia, sin desagregar el conteo publicado en subclases no identificadas. En la figura \ref{fig:ficha02} se presentan los campos que permiten documentar estas decisiones.
 
-\begin{fichaInforme}{Matriz de homologación de registros}{I-02}\label{fig:ficha02}
-Conserve las denominaciones originales y registre la regla de correspondencia; la coincidencia de códigos no acredita equivalencia espacial.
-
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\textbf{Campo o grupo de campos} & \textbf{Registro} \\ \hline
-Código común & \hrulefill \\ \hline
-Categorías & 2024: \hrulefill 2025: \hrulefill \\ \hline
-Decisión categórica & Común, agrupada o exclusiva: \hrulefill \\ \hline
-Regla y pérdida de detalle & \rule{0pt}{1cm}\hrulefill \\ \hline
-Cobertura temporal & Ventana y días: \hrulefill \\ \hline
-Equivalencia espacial & Estaciones/progresivas: \hrulefill Dictamen: \hrulefill \\ \hline
-Evidencia & Plano, coordenadas, página: \hrulefill \\ \hline
-Responsable y fecha & \hrulefill \\ \hline
-\end{tabularx}
-
-\textit{Nota.} La decisión espacial y categórica se documenta separadamente. Una categoría no registrada no se convierte en cero.
-\end{fichaInforme}
+\capturaInstrumento{Matriz de homologación de registros}{fig:ficha02}{figuras/instrumentos/I-02.png}
 
 
 \subseccionInforme{Ficha de factores técnicos}
@@ -110,24 +78,7 @@ Para la prueba de anualización se adoptaron los factores del peaje Pozo Redondo
 
 Respecto de la carga, se utilizaron equivalencias por eje o grupo de ejes extraídas de la tabla 13 de Sánchez Zea y Quispe Choque (2025). Por ejemplo, para un camión o bus de dos ejes se sumaron 1,265367 y 3,238287 EE, obteniendo un factor de 4,503654 EE/vehículo. Para las clases agrupadas de semirremolques se adoptaron configuraciones representativas, cuyo uso permite probar las operaciones, pero no proporciona un promedio de pesos medidos en las campañas. La figura \ref{fig:ficha03} recoge la estructura del instrumento, cuya identificación de fuentes y condiciones de uso permite distinguir los valores de referencia de los factores empíricamente sustentados.
 
-\begin{fichaInforme}{Ficha de factores técnicos}{I-03}\label{fig:ficha03}
-Identifique los parámetros de expansión y equivalencia junto con las condiciones que sustentan su aplicación.
-
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\textbf{Campo o grupo de campos} & \textbf{Registro} \\ \hline
-Identificación & Categoría: \hrulefill Grupo de corrección: \hrulefill \\ \hline
-Configuración y carga & Ejes o grupos, cargas y unidades: \hrulefill \\ \hline
-Factor vehicular & FV (EE/vehículo): \hrulefill Criterio: \hrulefill \\ \hline
-Cobertura diaria & $F_{24}$: \hrulefill Año y cobertura: \hrulefill \\ \hline
-Corrección estacional & $F_{CE}$ 2024: \hrulefill $F_{CE}$ 2025: \hrulefill \\ \hline
-Fuente técnica & Documento, página, estación o fila: \hrulefill \\ \hline
-Condición de uso & Observado, referencial o supuesto: \hrulefill \\ \hline
-Evidencia de aplicabilidad & \hrulefill \\ \hline
-\end{tabularx}
-
-\textit{Nota.} Las equivalencias referenciales no constituyen pesajes de los vehículos aforados.
-\end{fichaInforme}
+\capturaInstrumento{Ficha de factores técnicos}{fig:ficha03}{figuras/instrumentos/I-03.png}
 
 
 \subseccionInforme{Matriz de control de calidad}
@@ -138,23 +89,7 @@ El libro de instrumentos contiene 31 controles que abarcan las conciliaciones de
 
 Ante una discrepancia se recupera el registro de origen para determinar si corresponde a una transcripción, una regla de codificación o una diferencia documental; si se efectúa una corrección, se conserva su referencia y efecto en el cálculo. La figura \ref{fig:ficha04} presenta el instrumento destinado a documentar esa secuencia, evitando que una modificación del dato de entrada permanezca sin trazabilidad.
 
-\begin{fichaInforme}{Matriz de control de calidad y elegibilidad}{I-04}\label{fig:ficha04}
-Compare cada registro con su referencia y documente la decisión antes de consolidar indicadores.
-
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\textbf{Campo o grupo de campos} & \textbf{Registro} \\ \hline
-Identificación & Código de control: \hrulefill Unidad revisada: \hrulefill \\ \hline
-Aspecto & Suma, duplicado, rango, vacío, factor o equivalencia: \hrulefill \\ \hline
-Referencia & Valor o criterio de aceptación: \hrulefill \\ \hline
-Resultado & Valor calculado: \hrulefill Diferencia: \hrulefill \\ \hline
-Estado & Conciliado, discrepante, referencial o no acreditado: \hrulefill \\ \hline
-Evidencia y decisión & \rule{0pt}{1cm}\hrulefill \\ \hline
-Responsable & \hrulefill \\ \hline
-\end{tabularx}
-
-\textit{Nota.} La conciliación aritmética y la acreditación de elegibilidad son controles distintos.
-\end{fichaInforme}
+\capturaInstrumento{Matriz de control de calidad y elegibilidad}{fig:ficha04}{figuras/instrumentos/I-04.png}
 
 
 \subseccionInforme{Hoja de procesamiento de indicadores}
@@ -163,24 +98,7 @@ La hoja I-05 integra las magnitudes diarias, estimaciones de carga, participacio
 
 Los indicadores derivados se calculan con los valores no redondeados de cada categoría y los denominadores correspondientes al conjunto común, preservando las magnitudes de ambos años antes de calcular diferencias, variaciones relativas y participaciones. Cuando la base de comparación es cero se conserva la diferencia absoluta y se identifica la variación relativa como no definida. La figura \ref{fig:ficha05} presenta los campos de procesamiento, cuyas expresiones se desarrollan en el apartado 3.7.
 
-\begin{fichaInforme}{Hoja de procesamiento de indicadores}{I-05}\label{fig:ficha05}
-Calcule por categoría y año, identificando por separado la campaña y la anualización.
-
-\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{.34\linewidth}|>{\raggedright\arraybackslash}X|}
-\hline
-\textbf{Campo o grupo de campos} & \textbf{Registro} \\ \hline
-Clave & Estación, categoría, año y tipo de cálculo: \hrulefill \\ \hline
-Conteos & Conteo de campaña: \hrulefill Días: \hrulefill \\ \hline
-Tránsito & IMDS, $F_{24}$, $F_{CE}$ e IMDA cuando corresponda: \hrulefill \\ \hline
-Carga & FV, EE/día y EE/año: \hrulefill \\ \hline
-Variación & Diferencia absoluta y relativa: \hrulefill \\ \hline
-Composición & Participaciones, cambios en puntos porcentuales y desbalance: \hrulefill \\ \hline
-Concentración & Orden y suma de las tres mayores participaciones: \hrulefill \\ \hline
-Trazabilidad & Fuentes, decisión de elegibilidad y control: \hrulefill \\ \hline
-\end{tabularx}
-
-\textit{Nota.} Las hojas de campaña y escenario contienen los cálculos correspondientes; la anualización empírica exige sustento de los factores.
-\end{fichaInforme}
+\capturaInstrumento{Hoja de procesamiento de indicadores}{fig:ficha05}{figuras/instrumentos/I-05.png}
 
 
 \subseccionInforme{Validez y consistencia de los instrumentos}
