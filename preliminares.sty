@@ -54,3 +54,25 @@
   \refstepcounter{seccionInforme}\addcontentsline{toc}{subsection}{\protect\numberline{\theseccionInforme}\MakeUppercase{#1}}%
   \subsection*{\theseccionInforme. \MakeUppercase{#1}}%
 }
+\newcounter{subseccionInforme}[seccionInforme]
+\newcounter{apartadoInforme}[subseccionInforme]
+\renewcommand{\thesubseccionInforme}{\theseccionInforme.\arabic{subseccionInforme}}
+\renewcommand{\theapartadoInforme}{\thesubseccionInforme.\arabic{apartadoInforme}}
+\setcounter{tocdepth}{4}
+\newcommand{\subseccionInforme}[1]{%
+  \refstepcounter{subseccionInforme}%
+  \subsubsection*{\thesubseccionInforme. #1}%
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubseccionInforme}#1}%
+}
+\newcommand{\apartadoInforme}[1]{%
+  \refstepcounter{apartadoInforme}%
+  \phantomsection
+  \addcontentsline{toc}{paragraph}{\protect\numberline{\theapartadoInforme}#1}%
+  \tituloManual{\theapartadoInforme. #1}%
+}
+\newcommand{\referenciasInforme}{%
+  \clearpage
+  \section*{REFERENCIAS BIBLIOGRÁFICAS}%
+  \addcontentsline{toc}{section}{REFERENCIAS BIBLIOGRÁFICAS}%
+}
+
