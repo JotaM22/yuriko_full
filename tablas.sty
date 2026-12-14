@@ -19,3 +19,8 @@
 \newcommand{\celdaIndicadores}[1]{\begingroup\setlength{\parskip}{0pt}\begin{itemize}[leftmargin=1.1em,label=--,itemsep=1pt,parsep=0pt,topsep=0pt,partopsep=0pt]#1\end{itemize}\endgroup}
 % Numeracion de pagina en paisaje: paginaHorizontalCentro justo antes del cierre.
 % El agente DEBE usar una columna por semana, agrupadas por mes en el encabezado.
+\newcommand{\tituloTablaInforme}[1]{%
+  \refstepcounter{table}%
+  \addcontentsline{lot}{table}{\protect\numberline{\thetable}#1}%
+  \tituloTabla{\thetable}{#1}%
+}
