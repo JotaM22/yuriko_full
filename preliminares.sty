@@ -76,6 +76,7 @@
   \addcontentsline{toc}{section}{REFERENCIAS BIBLIOGRÁFICAS}%
 }
 \newcommand{\subseccionInformeConTabla}[1]{%
-  \subseccionInforme{#1}%
-  \par\nobreak\vspace{12pt}%
+  \par\refstepcounter{subseccionInforme}\phantomsection
+  \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubseccionInforme}#1}%
+  \noindent\textbf{\thesubseccionInforme. #1}\par\nobreak\smallskip
 }
