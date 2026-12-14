@@ -1,34 +1,56 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{preliminares}[2026/12/13 Páginas preliminares del informe de tesis]
+\ProvidesPackage{preliminares}[2026/12/13 Composición del informe de tesis]
 \newenvironment{paginaPreliminar}[2][\centering]{%
-  \clearpage\thispagestyle{empty}%
-  \begingroup
-  \setlength{\parindent}{0pt}%
-  \setlength{\parskip}{12pt}%
-  \setstretch{1.62}%
-  \vspace*{.2cm}%
+  \clearpage\thispagestyle{fancy}%
+  \begingroup\setstretch{1.62}%
   \noindent\begin{minipage}[t][.91\textheight][t]{\textwidth}%
-  \setlength{\parskip}{0pt}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
   {#1\bfseries #2\par}%
-  \nobreak\smallskip
-  \RaggedRight
-  \setlength{\parskip}{12pt}%
+  \nobreak\medskip
+  \setlength{\parindent}{1.27cm}\setlength{\parskip}{12pt}%
 }{%
-  \end{minipage}\par
-  \endgroup\clearpage
+  \end{minipage}\par\endgroup\clearpage
 }
 \newcommand{\campoFirma}[3]{%
   \begin{minipage}[t]{.45\linewidth}
-    \setstretch{1.15}\small\raggedright
+    \setstretch{1.15}\small\raggedright\setlength{\parskip}{3pt}%
     \noindent\rule{\linewidth}{.4pt}\par
-    #1\par
-    DNI: #2\par
-    ORCID: #3\par
+    #1\par #2\par ORCID: #3\par
   \end{minipage}%
 }
 \newcommand{\firmasPreliminares}{%
   \par\vfill\noindent
-  \campoFirma{\asesorTesis}{\dniAsesor}{\orcidAsesor}\hfill
-  \campoFirma{\autoraTesis}{\dniAutora}{\orcidAutora}\par
+  \campoFirma{\asesorTesis}{Asesor}{\orcidAsesor}\hfill
+  \campoFirma{\autoraTesis}{Autora}{\orcidAutora}\par
   \vspace*{2.8cm}%
+}
+\newcommand{\firmaPresentacion}{\par\vfill\noindent\autoraTesis\par\vspace*{2.8cm}}
+\newenvironment{paginaPersonal}[2][.36\textheight]{%
+  \clearpage\thispagestyle{fancy}\begingroup
+  \setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+  \vspace*{#1}%
+  \noindent\hfill\begin{minipage}{.83\textwidth}
+  \raggedleft\itshape\setstretch{1.62}\textbf{#2}\par\medskip
+}{\end{minipage}\par\endgroup\clearpage}
+\newcommand{\paginaReservada}[1]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1}\begin{paginaPreliminar}{#1}\vfill\end{paginaPreliminar}}
+\newcommand{\indicesInforme}{%
+  \clearpage\begingroup\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\setstretch{1.35}%
+  \renewcommand{\contentsname}{Índice general}\tableofcontents\clearpage
+  \renewcommand{\listtablename}{Índice de tablas}\listoftables\clearpage
+  \renewcommand{\listfigurename}{Índice de figuras}\listoffigures\clearpage
+  \endgroup
+}
+\newcounter{capituloInforme}
+\newcounter{seccionInforme}[capituloInforme]
+\renewcommand{\theseccionInforme}{\arabic{capituloInforme}.\arabic{seccionInforme}}
+\newcommand{\capituloInforme}[1]{%
+  \clearpage\refstepcounter{capituloInforme}\thispagestyle{empty}%
+  \vspace*{.46\textheight}%
+  {\raggedleft\bfseries CAPÍTULO \Roman{capituloInforme}\par\medskip\MakeUppercase{#1}\par}%
+  \clearpage\phantomsection\addcontentsline{toc}{section}{CAPÍTULO \Roman{capituloInforme}: \MakeUppercase{#1}}%
+  \section*{CAPÍTULO \Roman{capituloInforme}: \MakeUppercase{#1}}\par\addvspace{12pt}%
+}
+\newcommand{\seccionInforme}[1]{%
+  \refstepcounter{seccionInforme}\addcontentsline{toc}{subsection}{\protect\numberline{\theseccionInforme}\MakeUppercase{#1}}%
+  \subsection*{\theseccionInforme. \MakeUppercase{#1}}%
 }

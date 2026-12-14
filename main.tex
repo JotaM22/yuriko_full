@@ -18,9 +18,9 @@
 \newcommand{\dniAsesor}{}
 \newcommand{\dniAutora}{}
 \newcommand{\orcidAutora}{}
-\newcommand{\indiceSimilitud}{\rule{1cm}{.4pt}}
-\newcommand{\fechaReporte}{\rule{3.5cm}{.4pt}}
-\newcommand{\fechaDeclaracion}{\rule{4.5cm}{.4pt}}
+\newcommand{\indiceSimilitud}{X}
+\newcommand{\fechaReporte}{14 de diciembre de 2026}
+\newcommand{\fechaDeclaracion}{\fechaReporte}
 \begin{document}
 \begin{titlepage}
 \thispagestyle{empty}
@@ -44,7 +44,7 @@
 \textbf{Sublínea de investigación:}&\sublineaTesis
 \end{tabularx}\par
 \vspace{.42cm}
-\textbf{Autor:}\par
+\textbf{Autora:}\par
 \vspace{.34cm}
 {\centering\autoraTesis\par}
 \vspace{.42cm}
@@ -65,6 +65,15 @@ Vocal:&\vocalJurado
 R.D. \resolucionDirectoral\par
 \endgroup
 \end{titlepage}
+\pagenumbering{Roman}
 \input{declaracion_originalidad}
 \input{acreditacion}
+\input{presentacion}
+\input{dedicatoria}
+\input{agradecimiento}
+\input{resumen}
+\input{abstract}
+\indicesInforme
+\pagenumbering{arabic}
+\input{introduccion}
 \end{document}
