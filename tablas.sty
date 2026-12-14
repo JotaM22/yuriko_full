@@ -24,3 +24,15 @@
   \addcontentsline{lot}{table}{\protect\numberline{\thetable}#1}%
   \tituloTabla{\thetable}{#1}%
 }
+
+\newenvironment{fichaInforme}[2]{%
+  \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
+  \setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setstretch{1}%
+  \refstepcounter{figure}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#1}%
+  \textbf{Figura \thefigure}\par\emph{#1}\par
+  \small\medskip\textbf{#2}\par
+  \textbf{Hospicio–Óvalo Yarada Los Palos, Tacna, 2024–2025}\par
+  \iniciotablaHorizontal
+}{\par\end{minipage}\par\addvspace{6pt}}
