@@ -80,3 +80,24 @@
   \addcontentsline{toc}{subsubsection}{\protect\numberline{\thesubseccionInforme}#1}%
   \noindent\textbf{\thesubseccionInforme. #1}\par\nobreak\smallskip
 }
+
+\newcounter{anexoInforme}
+\newcommand{\anexosInforme}{%
+  \clearpage\phantomsection
+  \addcontentsline{toc}{section}{ANEXOS}%
+  \section*{ANEXOS}%
+}
+\newcommand{\anexoInstrumento}[3]{%
+  \ifnum\value{anexoInforme}>0\relax\clearpage\fi
+  \refstepcounter{anexoInforme}\label{#2}%
+  \addcontentsline{toc}{subsection}{Anexo \theanexoInforme. #1}%
+  \begingroup
+  \setstretch{1.15}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \noindent\textbf{Anexo \theanexoInforme. #1}\par\nobreak\medskip
+  \ifnum\value{anexoInforme}=1\relax
+    {\centering\includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{#3}\par}%
+  \else
+    {\centering\includegraphics[width=\linewidth,height=.89\textheight,keepaspectratio]{#3}\par}%
+  \fi
+  \endgroup
+}
