@@ -7,7 +7,9 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 - `main.tex`: datos institucionales, carátula e integración del documento.
-- `generalidades.tex`: información general de la investigación.
+- `declaracion_originalidad.tex`: declaración de originalidad.
+- `acreditacion.tex`: acreditación del asesor.
+- `preliminares.sty`: composición de páginas preliminares y bloques de firma.
 - `estilos.sty`, `estructura.sty` y `tablas.sty`: presentación, semántica y utilidades de tablas de la plantilla v8.
 - `figuras/escudo.jpeg`: escudo institucional incluido en la plantilla.
 

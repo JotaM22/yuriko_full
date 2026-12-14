@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preliminares}[2026/12/13 Páginas preliminares del informe de tesis]
+\newenvironment{paginaPreliminar}[2][\centering]{%
+  \clearpage\thispagestyle{empty}%
+  \begingroup
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{12pt}%
+  \setstretch{1.62}%
+  \vspace*{.2cm}%
+  \noindent\begin{minipage}[t][.91\textheight][t]{\textwidth}%
+  \setlength{\parskip}{0pt}%
+  {#1\bfseries #2\par}%
+  \nobreak\smallskip
+  \RaggedRight
+  \setlength{\parskip}{12pt}%
+}{%
+  \end{minipage}\par
+  \endgroup\clearpage
+}
+\newcommand{\campoFirma}[3]{%
+  \begin{minipage}[t]{.45\linewidth}
+    \setstretch{1.15}\small\raggedright
+    \noindent\rule{\linewidth}{.4pt}\par
+    #1\par
+    DNI: #2\par
+    ORCID: #3\par
+  \end{minipage}%
+}
+\newcommand{\firmasPreliminares}{%
+  \par\vfill\noindent
+  \campoFirma{\asesorTesis}{\dniAsesor}{\orcidAsesor}\hfill
+  \campoFirma{\autoraTesis}{\dniAutora}{\orcidAutora}\par
+  \vspace*{2.8cm}%
+}
