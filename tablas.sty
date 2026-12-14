@@ -36,3 +36,23 @@
   {\small\raggedright\textit{Nota.} Formato de elaboración propia para la investigación.\par}%
   \end{minipage}\par\addvspace{6pt}%
 }
+
+% Elementos de resultados: encabezados y fuentes unidos al contenido, sin flotación.
+\newenvironment{tablaResultados}[3]{%
+  \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}%
+  \setstretch{1}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
+  \tituloTablaInforme{#1}\label{#2}%
+  \footnotesize\setlength{\tabcolsep}{3pt}%
+  \renewcommand{\arraystretch}{1.12}%
+  \noindent\begin{tabularx}{\linewidth}{#3}%
+}{\par\end{minipage}\par\addvspace{6pt}}
+\newcommand{\figuraResultados}[4]{%
+  \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}%
+  \setstretch{1}\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \refstepcounter{figure}\label{#2}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#1}%
+  \textbf{Figura \thefigure}\par\emph{#1}\par
+  {\centering\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{#3}\par}%
+  \fuenteTabla{#4}%
+  \end{minipage}\par\addvspace{6pt}%
+}
