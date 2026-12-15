@@ -198,6 +198,61 @@ IMDA_{y,s}=\sum_{c\in C}IMDA_{y,s,c},
 
 donde $C$ representa el conjunto de categorías comunes elegibles. El resultado se expresa en vehículos/día y se identifica como total de ese conjunto, evitando interpretar la exclusión de una categoría exclusiva como ausencia de circulación en toda la carretera.
 
+\apartadoInforme{Estadísticos descriptivos del volumen diario}
+
+La dispersión del tránsito durante las campañas se examinó a partir de los totales diarios de las dieciséis categorías comunes en la ventana de 05:00 a 22:00 horas, considerando siete observaciones por año. Si $x_i$ representa el conteo del día $i$ de una campaña y $n$ el número de días, la media aritmética se obtiene mediante:
+
+\begin{equation}
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+\label{eq:mediaDiaria}
+\end{equation}
+
+Este promedio corresponde a la magnitud diaria de campaña y no al IMDA. Para caracterizar su dispersión se empleó la desviación estándar muestral con divisor $n-1$, de acuerdo con los procedimientos descriptivos de la United States Environmental Protection Agency (2006, sección 2.2.3):
+
+\begin{equation}
+s_x=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
+\label{eq:desviacionDiaria}
+\end{equation}
+
+La desviación estándar conserva la unidad de los conteos diarios; debido a la diferencia de magnitud entre campañas, se calculó también el coeficiente de variación, que expresa la dispersión en relación con la media positiva de cada conjunto:
+
+\begin{equation}
+CV=\frac{s_x}{\bar{x}}\times100,\qquad \bar{x}>0.
+\label{eq:cvDiario}
+\end{equation}
+
+El empleo del divisor $n-1$ corresponde a la convención muestral utilizada en la hoja de procesamiento, sin atribuir a las jornadas una selección aleatoria ni inferir la dispersión anual. Para complementar las medidas anteriores se ordenaron los conteos como $x_{(1)}\leq\cdots\leq x_{(n)}$, de modo que los extremos corresponden al primero y al último valor ordenado. Los cuartiles se determinaron mediante interpolación lineal inclusiva, equivalente al procedimiento de las funciones de percentiles inclusivos de Excel (Microsoft, s. f.). Para una proporción $p$ comprendida entre cero y uno, la posición se establece mediante:
+
+\begin{equation}
+r_p=1+(n-1)p,\qquad k=\lfloor r_p\rfloor,\qquad g=r_p-k.
+\label{eq:posCuartil}
+\end{equation}
+
+Cuando $g=0$, el percentil corresponde a $x_{(k)}$; en caso contrario, se calcula mediante la interpolación:
+
+\begin{equation}
+Q(p)=x_{(k)}+g\left(x_{(k+1)}-x_{(k)}\right),\qquad g>0.
+\label{eq:cuartilInc}
+\end{equation}
+
+El primer cuartil corresponde a $p=0,25$, la mediana a $p=0,50$ y el tercer cuartil a $p=0,75$. La amplitud de la caja representa el rango intercuartílico, calculado mediante:
+
+\begin{equation}
+RIC=Q_3-Q_1.
+\label{eq:ricDiario}
+\end{equation}
+
+Para identificar observaciones alejadas de la distribución central se emplearon los límites interiores del diagrama de caja, establecidos a una distancia de 1,5 veces el rango intercuartílico respecto de cada extremo de la caja (United States Environmental Protection Agency, 2006, sección 2.3.3):
+
+\begin{equation}
+L_i=Q_1-1,5RIC,\qquad L_s=Q_3+1,5RIC.
+\label{eq:limitesCaja}
+\end{equation}
+
+Los bigotes se extienden hasta los valores observados más extremos que permanecen dentro de dichos límites; las observaciones exteriores se identifican individualmente, sin excluirlas por su sola condición estadística. Como los diagramas se representan mediante paneles de escalas verticales independientes, la comparación de la dispersión relativa se realiza con el coeficiente de variación y no mediante la altura visual de las cajas.
+
+A modo de aplicación del procedimiento, los siete conteos de 2025 ordenados son 130, 149, 155, 156, 157, 169 y 175 vehículos. Con $n=7$, las posiciones inclusivas de los cuartiles inferior, central y superior son 2,5; 4 y 5,5, respectivamente; por ello, $Q_1=(149+155)/2=152$, la mediana es 156 y $Q_3=(157+169)/2=163$. El rango intercuartílico es 11 vehículos, con límites de 135,50 y 179,50, de modo que el registro de 130 queda fuera del límite inferior. Su conservación responde a la ausencia de evidencia documental de un error en ese conteo; las medidas obtenidas mediante I-05 describen únicamente las siete jornadas de cada campaña.
+
 \subseccionInforme{Estimación de la carga equivalente}
 
 El cálculo se fundamenta en la conversión de diferentes configuraciones de ejes a repeticiones equivalentes de un eje estándar de 8,2 toneladas, conforme al tratamiento del tránsito del MTC (2014). Las relaciones simplificadas del cuadro 6.3 para pavimentos flexibles distinguen la configuración y carga del eje o grupo, a partir de las cuales se establece el factor vehicular:
@@ -209,6 +264,69 @@ FV_c=\sum_{j=1}^{m_c}EE_{c,j},
 
 donde $m_c$ es el número de ejes o grupos que intervienen en la equivalencia y $EE_{c,j}$ el factor asignado al elemento $j$. Un tándem o trídem se incorpora mediante la equivalencia del grupo, sin sumar nuevamente sus ejes integrantes. Cuando una clase reúne varias configuraciones, un factor promedio representativo requiere ponderaciones sustentadas; si se emplea una configuración de referencia, el resultado queda condicionado a dicha elección.
 
+\apartadoInforme{Equivalencias por eje y reconstrucción de factores vehiculares}
+
+Para determinar la equivalencia de un eje o grupo de ejes de un vehículo pesado en pavimentos flexibles, el cuadro 6.3 del MTC (2014, p. 65) establece una relación potencial entre la carga $P_j$, expresada en toneladas, y un parámetro de referencia $K_j$ que depende de la configuración. La expresión general de dichas relaciones se presenta como:
+
+\begin{equation}
+EE_j=\left(\frac{P_j}{K_j}\right)^{\alpha_j}.
+\label{eq:equivalenciaPotencial}
+\end{equation}
+
+Para ejes simples de ruedas simples se emplean $K_j=6,6$ t y $\alpha_j=4$; para ejes simples de ruedas dobles, $K_j=8,2$ t y $\alpha_j=4$. En los grupos tándem formados por un eje de ruedas simples y otro de ruedas dobles, o por dos ejes de ruedas dobles, los parámetros son 14,8 y 15,1 t, respectivamente, ambos con exponente 4. Para los grupos trídem de dos ejes de ruedas dobles más uno de ruedas simples, o de tres ejes de ruedas dobles, se utilizan 20,7 y 21,8 t, respectivamente, con exponente 3,9. En estos grupos, $P_j$ corresponde a la carga conjunta; la relación entre carga y equivalencia es no lineal, de manera que la cantidad de ejes por sí sola no determina el factor del vehículo.
+
+La tabla 13 de Sánchez Zea y Quispe Choque (2025, pp. 82--83) proporciona equivalencias individuales, pero no explicita las cargas de entrada de cada configuración. Por consiguiente, para ilustrar el significado físico de los factores adoptados se pueden deducir las cargas que reproducen matemáticamente las equivalencias publicadas mediante la inversión de la ecuación \ref{eq:equivalenciaPotencial}:
+
+\begin{equation}
+P_j=K_j\,EE_j^{1/\alpha_j}.
+\label{eq:cargaImplicita}
+\end{equation}
+
+El ejemplo del camión de dos ejes considera un eje delantero simple de ruedas simples y un eje motriz simple de ruedas dobles. Las equivalencias publicadas de 1,265367 y 3,238287 corresponden, bajo las relaciones del cuadro 6.3, a cargas implícitas de aproximadamente 7 y 11 t, respectivamente; al sustituir estos valores en la expresión normativa se obtiene:
+
+\begin{equation}
+EE_1=\left(\frac{7}{6,6}\right)^4\approx1,265367,
+\qquad EE_2=\left(\frac{11}{8,2}\right)^4\approx3,238287.
+\label{eq:ejemploC2ejes}
+\end{equation}
+
+De acuerdo con la ecuación \ref{eq:fv}, el factor vehicular de esta configuración se reconstruye sumando ambos aportes:
+
+\begin{equation}
+FV_{\mathrm{C2}}=1,265367+3,238287=4,503654
+\quad\text{EE/vehículo}.
+\label{eq:ejemploC2fv}
+\end{equation}
+
+Para el camión de tres ejes se conserva la equivalencia del eje delantero y se considera un grupo posterior tándem de dos ejes de ruedas dobles, al que se asignó el valor publicado de 2,019213 EE. Su carga implícita es aproximadamente 18 t, pues:
+
+\begin{equation}
+EE_{\mathrm{TA2}}=\left(\frac{18}{15,1}\right)^4
+\approx2,019213.
+\label{eq:ejemploTandem}
+\end{equation}
+
+Así, el factor de referencia para esa categoría resulta:
+
+\begin{equation}
+FV_{\mathrm{C3}}=1,265367+2,019213=3,284580
+\quad\text{EE/vehículo}.
+\label{eq:ejemploC3fv}
+\end{equation}
+
+Los ejemplos reproducen las equivalencias con seis decimales y permiten reconocer por qué el factor de tres ejes resulta inferior al de dos ejes bajo las configuraciones adoptadas. Las cargas deducidas no proceden de un pesaje de las campañas. Para los grupos de semirremolques se conserva la configuración representativa identificada en I-03; en particular, el grupo 2S1/2S2 utiliza la configuración 2S2 con un eje delantero, un eje motriz y un grupo tándem, cuya suma de 1,265367, 3,238287 y 2,019213 produce 6,522867 EE/vehículo. Esta asignación constituye una decisión de cálculo del estudio y no una reproducción literal de todos los componentes de la fila agrupada de la fuente.
+
+El MTC (2014, p. 66) establece que el factor medio de una categoría pesada debe derivarse de las equivalencias de los vehículos pesados efectivamente pesados. En caso de contar con $m$ vehículos de la categoría $c$, la expresión correspondiente sería:
+
+\begin{equation}
+\overline{FV}_c=\frac{1}{m}\sum_{v=1}^{m}FV_{c,v},
+\label{eq:fvMedio}
+\end{equation}
+
+donde $FV_{c,v}$ representa la suma de equivalencias del vehículo $v$. En el conjunto analizado se adoptaron factores de configuración de referencia comunes a ambos años, por lo que no se calculó ese promedio a partir de registros individuales de pesaje. Las categorías ligeras conservan las equivalencias documentales de 0,000527 por eje consignadas en la tabla 13, sin extrapolar a ellas una calibración de cargas propia de vehículos pesados.
+
+\apartadoInforme{Carga equivalente diaria y anual}
+
 La base de prueba utiliza factores comunes para ambos años, cuya procedencia se conserva en la ficha I-03. La carga equivalente diaria de cada categoría se obtiene mediante:
 
 \begin{equation}
@@ -216,7 +334,7 @@ Q_{y,s,c}=IMDA_{y,s,c}\,FV_c.
 \label{eq:qd}
 \end{equation}
 
-Al multiplicar vehículos/día por EE/vehículo se obtiene EE/día; la magnitud total de la estación corresponde a:
+Al multiplicar vehículos/día por EE/vehículo se obtiene EE/día. Por ejemplo, para el camión de dos ejes de 2024, el IMDA del escenario de referencia asciende a 284,640137 vehículos/día, que al multiplicarse por 4,503654 EE/vehículo produce aproximadamente 1\,281,92 EE/día; la magnitud total de la estación corresponde a:
 
 \begin{equation}
 Q_{y,s}=\sum_{c\in C}Q_{y,s,c}.
