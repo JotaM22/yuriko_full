@@ -273,7 +273,27 @@ EE_j=\left(\frac{P_j}{K_j}\right)^{\alpha_j}.
 \label{eq:equivalenciaPotencial}
 \end{equation}
 
-Para ejes simples de ruedas simples se emplean $K_j=6,6$ t y $\alpha_j=4$; para ejes simples de ruedas dobles, $K_j=8,2$ t y $\alpha_j=4$. En los grupos tándem formados por un eje de ruedas simples y otro de ruedas dobles, o por dos ejes de ruedas dobles, los parámetros son 14,8 y 15,1 t, respectivamente, ambos con exponente 4. Para los grupos trídem de dos ejes de ruedas dobles más uno de ruedas simples, o de tres ejes de ruedas dobles, se utilizan 20,7 y 21,8 t, respectivamente, con exponente 3,9. En estos grupos, $P_j$ corresponde a la carga conjunta; la relación entre carga y equivalencia es no lineal, de manera que la cantidad de ejes por sí sola no determina el factor del vehículo.
+La selección del parámetro de equivalencia requiere distinguir la disposición de las ruedas y el número de ejes que conforman cada grupo. El MTC (2014, p. 65) diferencia seis configuraciones, cuya representación esquemática en vista superior se presenta en la figura \ref{fig:configEjes}.
+
+\figuraTecnica{Configuraciones de ejes simples, tándem y trídem}{fig:configEjes}{figuras/metodologia/configuraciones_ejes.tex}{Elaboración propia a partir de la figura 6.1 del MTC (2014, p. 65). RS: eje de ruedas simples; RD: eje de ruedas dobles. Esquemas sin escala}
+
+La figura \ref{fig:configEjes} muestra que un eje simple puede tener ruedas simples o dobles, mientras que los grupos tándem y trídem reúnen dos y tres ejes, respectivamente. La distinción entre las ruedas de cada eje determina la relación de equivalencia aplicable a la carga conjunta del grupo; los parámetros y expresiones correspondientes a afirmados, pavimentos flexibles y semirrígidos se presentan en la tabla \ref{tab:relacionesEjes}.
+
+\begin{tablaResultados}{Relaciones de equivalencia de carga según configuración de ejes}{tab:relacionesEjes}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{.12\linewidth} >{\centering\arraybackslash}p{.14\linewidth} >{\centering\arraybackslash}p{.25\linewidth}}
+\toprule
+\textbf{Configuración} & \textbf{Código} & \textbf{$K_j$ (t)} & \textbf{Relación de equivalencia} \\ \midrule
+Simple, ruedas simples & S1 & 6,6 & $(P_j/6,6)^4$ \\
+Simple, ruedas dobles & S2 & 8,2 & $(P_j/8,2)^4$ \\
+Tándem, un eje RS y un eje RD & TA1 & 14,8 & $(P_j/14,8)^4$ \\
+Tándem, dos ejes RD & TA2 & 15,1 & $(P_j/15,1)^4$ \\
+Trídem, un eje RS y dos ejes RD & TR1 & 20,7 & $(P_j/20,7)^{3,9}$ \\
+Trídem, tres ejes RD & TR2 & 21,8 & $(P_j/21,8)^{3,9}$ \\
+\bottomrule
+\end{tabularx}
+\fuenteTabla{Adaptado del cuadro 6.3 del MTC (2014, p. 65). $P_j$: carga del eje o grupo de ejes, en toneladas}
+\end{tablaResultados}
+
+La tabla \ref{tab:relacionesEjes} muestra que el parámetro de referencia varía de 6,6 a 21,8 t según la configuración, mientras que el exponente es 4 para los ejes simples y los grupos tándem, y 3,9 para los grupos trídem. En estos últimos dos casos, la carga de entrada representa el conjunto de ejes, no la carga individual de uno de sus componentes. La dependencia potencial del factor respecto de la carga explica por qué la cantidad de ejes de un vehículo, considerada aisladamente, no determina su equivalencia.
 
 La tabla 13 de Sánchez Zea y Quispe Choque (2025, pp. 82--83) proporciona equivalencias individuales, pero no explicita las cargas de entrada de cada configuración. Por consiguiente, para ilustrar el significado físico de los factores adoptados se pueden deducir las cargas que reproducen matemáticamente las equivalencias publicadas mediante la inversión de la ecuación \ref{eq:equivalenciaPotencial}:
 
@@ -314,7 +334,11 @@ FV_{\mathrm{C3}}=1,265367+2,019213=3,284580
 \label{eq:ejemploC3fv}
 \end{equation}
 
-Los ejemplos reproducen las equivalencias con seis decimales y permiten reconocer por qué el factor de tres ejes resulta inferior al de dos ejes bajo las configuraciones adoptadas. Las cargas deducidas no proceden de un pesaje de las campañas. Para los grupos de semirremolques se conserva la configuración representativa identificada en I-03; en particular, el grupo 2S1/2S2 utiliza la configuración 2S2 con un eje delantero, un eje motriz y un grupo tándem, cuya suma de 1,265367, 3,238287 y 2,019213 produce 6,522867 EE/vehículo. Esta asignación constituye una decisión de cálculo del estudio y no una reproducción literal de todos los componentes de la fila agrupada de la fuente.
+La aplicación de las relaciones de equivalencia a los camiones C2 y C3 se sintetiza en la figura \ref{fig:factoresC2C3}, en la que se distinguen las cargas de referencia de cada eje o grupo y los factores vehiculares obtenidos.
+
+\figuraTecnica{Distribución de cargas de referencia y factores vehiculares de los camiones C2 y C3}{fig:factoresC2C3}{figuras/metodologia/factores_C2_C3.tex}{Elaboración propia a partir del MTC (2014, cuadros 6.3, 6.5 y 6.7) y las equivalencias de Sánchez Zea y Quispe Choque (2025, tabla 13). Cargas deducidas matemáticamente; esquemas sin escala}
+
+La figura \ref{fig:factoresC2C3} muestra que el factor de referencia del camión C2 es de 4,503654 EE/vehículo, frente a 3,284580 EE/vehículo del C3; en este último, el grupo posterior tándem de 18 t presenta una equivalencia inferior a la del eje motriz simple de 11 t del primero. Los ejemplos reproducen las equivalencias publicadas con seis decimales, aunque las cargas deducidas no proceden de un pesaje de las campañas. Para los grupos de semirremolques se conserva la configuración representativa identificada en I-03; en particular, el grupo 2S1/2S2 utiliza la configuración 2S2 con un eje delantero, un eje motriz y un grupo tándem, cuya suma de 1,265367, 3,238287 y 2,019213 produce 6,522867 EE/vehículo. Esta asignación constituye una decisión de cálculo del estudio y no una reproducción literal de todos los componentes de la fila agrupada de la fuente.
 
 El MTC (2014, p. 66) establece que el factor medio de una categoría pesada debe derivarse de las equivalencias de los vehículos pesados efectivamente pesados. En caso de contar con $m$ vehículos de la categoría $c$, la expresión correspondiente sería:
 

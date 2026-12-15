@@ -56,3 +56,15 @@
   \fuenteTabla{#4}%
   \end{minipage}\par\addvspace{6pt}%
 }
+
+% Figuras técnicas vectoriales: el contenido gráfico se conserva en un archivo editable.
+\newcommand{\figuraTecnica}[4]{%
+  \par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}%
+  \setstretch{1}\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \refstepcounter{figure}\label{#2}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#1}%
+  \textbf{Figura \thefigure}\par\emph{#1}\par
+  {\centering\resizebox{.94\linewidth}{!}{\input{#3}}\par}%
+  \fuenteTabla{#4}%
+  \end{minipage}\par\addvspace{6pt}%
+}
